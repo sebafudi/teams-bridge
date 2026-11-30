@@ -67,6 +67,7 @@ Everything lives in your home folder, outside the code:
 | Notes for your agents | `~/.config/teams-bridge/AGENT_NOTES.md` (optional; the skill tells agents to read it) |
 | Token, database, logs | `~/.local/state/teams-bridge/` (0700; the token file is 0600) |
 | Browser profile with the Teams login | `~/.local/state/teams-bridge/browser-profile` |
+| Screenshots and photos from chats (downloaded by `read` and `unread`) | `~/.local/state/teams-bridge/images/` |
 
 `XDG_CONFIG_HOME` / `XDG_STATE_HOME` are respected. `TEAMS_BRIDGE_HOME=/some/dir` puts everything in
 one folder (config at the top, state in `state/`).

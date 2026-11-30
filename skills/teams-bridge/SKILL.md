@@ -32,7 +32,7 @@ read it first. It holds this owner's places, rules, preferences and machine setu
 ```bash
 teams-bridge status                       # daemon, token, counts, rules, last_seq
 teams-bridge convs [--json]               # conversations, unread counts, ids
-teams-bridge read "Team Chat" --last 30 [--json]   # id or title substring; * marks unread
+teams-bridge read "Team Chat" --last 30 [--json]   # id or title substring; * marks unread; screenshots show as [image: <local path>]
 teams-bridge unread [--json]
 teams-bridge unanswered [--days 7] [--all] [--json]   # questions the owner never answered; read in Teams does not count
 teams-bridge tail --since SEQ --json      # event stream; remember the last seq you processed

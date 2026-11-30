@@ -9,7 +9,7 @@ const b64 = o => Buffer.from(JSON.stringify(o)).toString('base64url');
 const exp = Math.floor(Date.now() / 1000) + 86400;
 writeFileSync(P.token, JSON.stringify({ ic3: `${b64({ alg: 'none' })}.${b64({ aud: 'https://ic3.teams.office.com', exp, oid: '11111111-2222-3333-4444-555555555555', name: 'Test Owner' })}.x`, exp, oid: '11111111-2222-3333-4444-555555555555', chatsvc: 'http://127.0.0.1:9/api/chatsvc/test' }));
 const { ingestMessage, processNotifications } = await import(`${L}/engine.mjs`);
-const { myMri } = await import(`${L}/teams.mjs`);
+const { myMri, imageRefs } = await import(`${L}/teams.mjs`);
 const tg = await import(`${L}/notify.mjs`);
 const { writeFileSync: wf, readFileSync: rf, existsSync } = await import('node:fs');
 const d = db(), me = myMri();
@@ -102,6 +102,12 @@ await step('exec with a prompt: the agent gets the guarded prompt, its output be
   assert.ok(sent, 'output notification sent');
   assert.match(sent.html, /TASK=true Never send anything on Teams=true &lt;teams_context=true/);
   assert.equal(sent.silent, true);
+});
+await step('screenshots: one image ref per [image] marker, emoji skipped', async () => {
+  const { htmlToText } = await import(`${L}/core.mjs`);
+  const html = '<p>see <img itemtype="http://schema.skype.com/Emoji" alt="🙂" src="https://example.invalid/e.png"> this</p><p><img src="https://us-api.asm.skype.com/v1/objects/0-eus-d1-abc/views/imgo" itemtype="http://schema.skype.com/AMSImage"></p><img src="https://example.invalid/x.gif">';
+  assert.equal(htmlToText(html).match(/\[image\]/g).length, 2);
+  assert.deepEqual(imageRefs(html), [{ url: 'https://us-api.asm.skype.com/v1/objects/0-eus-d1-abc', id: '0-eus-d1-abc' }, { url: null, id: null }]);
 });
 console.log(`${n} scenarios passed`);
 process.exit(0);
